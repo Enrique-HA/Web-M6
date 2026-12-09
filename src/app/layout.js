@@ -1,6 +1,6 @@
-
 import "./globals.css";
-import Cabecera from "../components/Cabecera";
+import Header from "../components/Cabecera";
+import { ProovedorCarrito } from "../components/Carrito";
 
 export const metadata = {
   title: "ATELIER | Moda esencial",
@@ -11,8 +11,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body>
-        <Cabecera />
-        {children}
+        <ProovedorCarrito>
+          <Header />
+          {children}
+        </ProovedorCarrito>
       </body>
     </html>
   );

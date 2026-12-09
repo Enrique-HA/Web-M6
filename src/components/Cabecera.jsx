@@ -1,7 +1,11 @@
+"use client";
 
 import Link from "next/link";
+import { useCart } from "./Carrito";
 
-export default function Cabecera() {
+export default function Header() {
+  const { totalProductos } = useCart();
+
   return (
     <header className="site-header">
       <nav className="navigation">
@@ -16,7 +20,7 @@ export default function Cabecera() {
         </div>
 
         <Link href="/carrito" className="cart-link">
-          Bolsa (0)
+          Bolsa ({totalProductos})
         </Link>
       </nav>
     </header>
