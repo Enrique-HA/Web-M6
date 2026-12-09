@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 const productos = {
   "camisa-de-lino": {
     nombre: "Camisa de lino",
@@ -26,9 +27,8 @@ export default async function ProductoPage({ params }) {
   const producto = productos[detalles];
 
   if (!producto) {
-    return <p>Producto no encontrado.</p>;
+  notFound();
   }
-
   return (
     <main className="product-detail">
       <p className="products-label">
