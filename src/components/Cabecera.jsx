@@ -1,7 +1,7 @@
 
 import Link from "next/link";
 
-export default function Header() {
+export default function Cabecera() {
   return (
     <header className="site-header">
       <nav className="navigation">
