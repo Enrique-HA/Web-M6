@@ -1,11 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import { useCart } from "./Carrito";
 
-export default function Header() {
-  const { totalProductos } = useCart();
-
+export default function Header({ totalProductos }) {
   return (
     <header className="site-header">
       <nav className="navigation">
