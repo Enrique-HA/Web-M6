@@ -446,3 +446,75 @@ body {
     transform: translateX(300%);
   }
 }
+/* COLECCIÓN */
+
+.collection-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.collection-hero {
+  min-height: 65vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.collection-hero h1 {
+  max-width: 750px;
+  margin: 20px 0;
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: -2px;
+}
+
+.collection-hero > p:not(.products-label) {
+  max-width: 550px;
+  color: #716d63;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.collection-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 50px;
+  padding: 70px 0;
+  border-top: 1px solid #e5e1d8;
+}
+
+.collection-values article span {
+  color: #827d70;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.collection-values h2 {
+  margin: 20px 0 12px;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.collection-values article p {
+  color: #716d63;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  .collection-page {
+    padding: 0 20px;
+  }
+
+  .collection-hero h1 {
+    font-size: 42px;
+  }
+
+  .collection-values {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
