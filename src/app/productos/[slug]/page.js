@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import BotonCarrito from "../../../components/BotonCarrito";
 
 async function obtenerProductos() {
   const respuesta = await fetch("http://localhost:3000/api/productos");
@@ -13,16 +14,11 @@ async function obtenerProductos() {
 export default async function ProductoPage({ params }) {
   const { slug } = await params;
 
-const productos = await obtenerProductos();
+  const productos = await obtenerProductos();
 
-console.log("SLUG DE LA URL:", slug);
-console.log("SLUGS DE LA API:", productos.map((p) => p.slug));
-
-const producto = productos.find(
-  (producto) => producto.slug === slug
-);
-
-console.log("PRODUCTO ENCONTRADO:", producto);
+  const producto = productos.find(
+    (producto) => producto.slug === slug
+  );
 
   if (!producto) {
     notFound();
@@ -40,8 +36,10 @@ console.log("PRODUCTO ENCONTRADO:", producto);
       </p>
 
       <p className="product-detail-price">
-        {producto.precio}
+        {producto.precio.toFixed(2)} €
       </p>
+
+      <BotonCarrito producto={producto} />
     </main>
   );
 }

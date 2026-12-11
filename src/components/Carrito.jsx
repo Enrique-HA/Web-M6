@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import Header from "./Cabecera";
+
+const CartContext = createContext();
+
+export function useCart() {
+  return useContext(CartContext);
+}
 
 export default function CartManager({ children }) {
   const [cart, setCart] = useState([]);
@@ -24,16 +30,24 @@ export default function CartManager({ children }) {
     });
   }
 
+  function removeFromCart(slug) {
+    setCart((cartActual) =>
+      cartActual.filter((item) => item.slug !== slug)
+    );
+  }
+
   const totalProductos = cart.reduce(
     (total, producto) => total + producto.cantidad,
     0
   );
 
   return (
-    <>
+    <CartContext.Provider
+      value={{ cart, addToCart, removeFromCart, setCart, totalProductos }}
+    >
       <Header totalProductos={totalProductos} />
 
       {children}
-    </>
+    </CartContext.Provider>
   );
 }
