@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useState } from "react";
-import Header from "./Cabecera";
 
 const CartContext = createContext();
 
@@ -9,7 +8,7 @@ export function useCart() {
   return useContext(CartContext);
 }
 
-export default function CartManager({ children }) {
+export default function CarritoProvider({ children }) {
   const [cart, setCart] = useState([]);
 
   function addToCart(producto) {
@@ -45,7 +44,6 @@ export default function CartManager({ children }) {
     <CartContext.Provider
       value={{ cart, addToCart, removeFromCart, setCart, totalProductos }}
     >
-      <Header totalProductos={totalProductos} />
 
       {children}
     </CartContext.Provider>

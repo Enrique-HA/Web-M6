@@ -1,29 +1,45 @@
 import { NextResponse } from "next/server";
+import {
+  listarProductos,
+  buscarProducto,
+  crearProducto,
+  validarProducto,
+} from "../../../lib/productos";
+import { leerJSON, errorJSON } from "../../../lib/http";
 
-const productos = [
-  {
-    slug: "camisa-de-lino",
-    nombre: "Camisa de lino",
-    precio: 49.90,
-    categoria: "CAMISAS",
-    descripcion: "Una camisa ligera y versátil para el día a día.",
-  },
-  {
-    slug: "pantalon-recto",
-    nombre: "Pantalón recto",
-    precio: 59.90,
-    categoria: "PANTALONES",
-    descripcion: "Un diseño atemporal con un corte cómodo.",
-  },
-  {
-    slug: "chaqueta-ligera",
-    nombre: "Chaqueta ligera",
-    precio: 89.90,
-    categoria: "CHAQUETAS",
-    descripcion: "Una prenda esencial para completar cualquier conjunto.",
-  },
-];
+// GET /api/productos            → 200 + lista
+// GET /api/productos?categoria=camisas → 200 + lista filtrada
+export async function GET(request) {
+  const { searchParams } = new URL(request.url);
+  const categoria = searchParams.get("categoria");
 
-export async function GET() {
-  return NextResponse.json(productos);
+  return NextResponse.json(listarProductos(categoria));
+}
+
+// POST /api/productos → 201 + producto creado
+//   400 si el JSON o los datos no son válidos
+//   409 si ya existe un producto con ese slug
+export async function POST(request) {
+  const body = await leerJSON(request);
+
+  if (body === undefined) {
+    return errorJSON("El cuerpo de la petición no es un JSON válido", 400);
+  }
+
+  const { datos, errores } = validarProducto(body);
+
+  if (errores.length > 0) {
+    return errorJSON("Datos no válidos", 400, errores);
+  }
+
+  if (buscarProducto(datos.slug)) {
+    return errorJSON(`Ya existe un producto con el slug "${datos.slug}"`, 409);
+  }
+
+  const nuevo = crearProducto(datos);
+
+  return NextResponse.json(nuevo, {
+    status: 201,
+    headers: { Location: `/api/productos/${nuevo.slug}` },
+  });
 }

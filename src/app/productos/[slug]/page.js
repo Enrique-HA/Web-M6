@@ -1,24 +1,12 @@
 import { notFound } from "next/navigation";
 import BotonCarrito from "../../../components/BotonCarrito";
+import { obtenerProducto } from "../../../lib/api";
 
-async function obtenerProductos() {
-  const respuesta = await fetch("http://localhost:3000/api/productos");
-
-  if (!respuesta.ok) {
-    throw new Error("No se pudieron obtener los productos");
-  }
-
-  return respuesta.json();
-}
 
 export default async function ProductoPage({ params }) {
   const { slug } = await params;
 
-  const productos = await obtenerProductos();
-
-  const producto = productos.find(
-    (producto) => producto.slug === slug
-  );
+  const producto = await obtenerProducto(slug);
 
   if (!producto) {
     notFound();

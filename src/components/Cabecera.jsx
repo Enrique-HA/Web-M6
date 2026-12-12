@@ -1,6 +1,7 @@
 import Link from "next/link";
+import ContadorBolsa from "./ContadorBolsa";
 
-export default function Header({ totalProductos }) {
+export default function Cabecera() {
   return (
     <header className="site-header">
       <nav className="navigation">
@@ -15,7 +16,7 @@ export default function Header({ totalProductos }) {
         </div>
 
         <Link href="/carrito" className="cart-link">
-          Bolsa ({totalProductos})
+          Bolsa (<ContadorBolsa />)
         </Link>
       </nav>
     </header>
