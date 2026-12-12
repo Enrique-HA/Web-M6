@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { crearProducto, actualizarProducto } from "../lib/apiCliente";
-
-const CATEGORIAS = ["CAMISAS", "PANTALONES", "CHAQUETAS", "ACCESORIOS"];
+import { CATEGORIAS_PRODUCTO } from "../lib/categorias";
 
 // Sin prop `producto` → modo crear (POST). Con `producto` → modo editar (PUT).
 export default function FormularioProducto({ producto }) {
@@ -64,18 +63,20 @@ export default function FormularioProducto({ producto }) {
 
       <label>
         Categoría
-        <input
+        <select
           name="categoria"
-          type="text"
-          list="categorias"
-          defaultValue={producto?.categoria}
+          defaultValue={producto?.categoria.toLowerCase() ?? ""}
           required
-        />
-        <datalist id="categorias">
-          {CATEGORIAS.map((categoria) => (
-            <option key={categoria} value={categoria} />
+        >
+          <option value="" disabled>
+            Selecciona una categoría
+          </option>
+          {CATEGORIAS_PRODUCTO.map((categoria) => (
+            <option key={categoria.valor} value={categoria.valor}>
+              {categoria.etiqueta}
+            </option>
           ))}
-        </datalist>
+        </select>
       </label>
 
       <label>

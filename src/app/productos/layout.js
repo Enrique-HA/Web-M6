@@ -1,27 +1,43 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import EnlaceFiltro from "../../components/EnlaceFiltro";
+import { CATEGORIAS, hrefFiltro } from "../../lib/categorias";
 
+// Server Component: el layout solo pinta la lista. Cada enlace es una hoja de cliente.
 export default function ProductosLayout({ children }) {
   return (
     <div className="products-layout">
       <aside className="products-sidebar">
         <p className="sidebar-title">EXPLORAR</p>
 
-        <nav className="sidebar-navigation">
+        <nav className="sidebar-navigation" aria-label="Filtrar por categoría">
           <p className="sidebar-category">Categorías</p>
 
-          <ul>
-            <li>Todo</li>
-            <li>Camisas</li>
-            <li>Pantalones</li>
-            <li>Chaquetas</li>
-            <li>Accesorios</li>
-          </ul>
-
-          <p className="sidebar-category">Colecciones</p>
-
-          <ul>
-            <li>Nueva temporada</li>
-            <li>Esenciales</li>
-          </ul>
+          {/* useSearchParams (en EnlaceFiltro) exige un <Suspense>. El fallback
+              pinta los mismos enlaces, solo que sin marcar el activo. */}
+          <Suspense
+            fallback={
+              <ul>
+                {CATEGORIAS.map((categoria) => (
+                  <li key={categoria.etiqueta}>
+                    <Link href={hrefFiltro(categoria.valor)} className="sidebar-link">
+                      {categoria.etiqueta}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            }
+          >
+            <ul>
+              {CATEGORIAS.map((categoria) => (
+                <li key={categoria.etiqueta}>
+                  <EnlaceFiltro categoria={categoria.valor}>
+                    {categoria.etiqueta}
+                  </EnlaceFiltro>
+                </li>
+              ))}
+            </ul>
+          </Suspense>
         </nav>
       </aside>
 

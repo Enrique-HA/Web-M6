@@ -1,3 +1,5 @@
+import { CATEGORIAS_PRODUCTO } from "./categorias";
+
 const SEMILLA = [
   {
     slug: "camisa-de-lino",
@@ -77,8 +79,13 @@ export function validarProducto(body) {
   if (!nombre) errores.push("nombre es obligatorio");
 
   const categoria =
-    typeof body.categoria === "string" ? body.categoria.trim() : "";
-  if (!categoria) errores.push("categoria es obligatoria");
+  typeof body.categoria === "string" ? body.categoria.trim().toLowerCase() : "";
+  if (!categoria) {
+    errores.push("categoria es obligatoria");
+  } else if (!CATEGORIAS_PRODUCTO.some((c) => c.valor === categoria)) {
+  const permitidas = CATEGORIAS_PRODUCTO.map((c) => c.valor).join(", ");
+  errores.push(`categoria no válida (permitidas: ${permitidas})`);
+  }
 
   const descripcion =
     typeof body.descripcion === "string" ? body.descripcion.trim() : "";
