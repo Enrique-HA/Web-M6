@@ -1,4 +1,4 @@
-"use client"; // onClick + confirmación + estado
+"use client"; // onClick + hooks
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -10,9 +10,6 @@ export default function BotonEliminar({ slug, nombre }) {
   const [error, setError] = useState(null);
 
   async function eliminar() {
-    if (!window.confirm(`¿Eliminar "${nombre}"? Esta acción no se puede deshacer.`)) {
-      return;
-    }
 
     setError(null);
     setEliminando(true);

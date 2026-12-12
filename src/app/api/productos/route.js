@@ -1,10 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  listarProductos,
-  buscarProducto,
-  crearProducto,
-  validarProducto,
-} from "../../../lib/productos";
+import {listarProductos,buscarProducto,crearProducto,validarProducto} from "../../../lib/productos";
 import { leerJSON, errorJSON } from "../../../lib/http";
 
 // GET /api/productos            → 200 + lista

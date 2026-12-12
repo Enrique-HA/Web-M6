@@ -57,7 +57,6 @@ export default function CarritoPage() {
   return (
     <main className="cart-page">
 
-      {/* CABECERA */}
 
       <div className="cart-heading">
         <p className="products-label">ATELIER · TU COMPRA</p>
@@ -71,8 +70,6 @@ export default function CarritoPage() {
       </div>
 
       <div className="cart-content">
-
-        {/* LISTADO DE PRODUCTOS */}
 
         <section className="cart-items">
 
@@ -139,7 +136,6 @@ export default function CarritoPage() {
 
         </section>
 
-        {/* RESUMEN DE COMPRA */}
 
         <aside className="cart-summary">
 

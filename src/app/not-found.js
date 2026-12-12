@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function AdminNoEncontrado() {
+export default function PaginaNoEncontrada() {
   return (
     <main className="not-found-container">
       <p className="products-label">ATELIER · 404</p>

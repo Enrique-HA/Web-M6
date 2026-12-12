@@ -34,7 +34,6 @@ export default async function AdminPage() {
             <td>
               <Link href={`/productos/${producto.slug}`}>Ver</Link>{" "}
               <Link href={`/admin/editar/${producto.slug}`}>Editar</Link>{" "}
-              {/* Única hoja de cliente de la fila */}
               <BotonEliminar slug={producto.slug} nombre={producto.nombre} />
             </td>
           </tr>

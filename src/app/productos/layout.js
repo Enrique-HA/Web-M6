@@ -13,8 +13,6 @@ export default function ProductosLayout({ children }) {
         <nav className="sidebar-navigation" aria-label="Filtrar por categoría">
           <p className="sidebar-category">Categorías</p>
 
-          {/* useSearchParams (en EnlaceFiltro) exige un <Suspense>. El fallback
-              pinta los mismos enlaces, solo que sin marcar el activo. */}
           <Suspense
             fallback={
               <ul>

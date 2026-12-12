@@ -1,10 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  buscarProducto,
-  actualizarProducto,
-  eliminarProducto,
-  validarProducto,
-} from "../../../../lib/productos";
+import {buscarProducto,actualizarProducto,eliminarProducto,validarProducto,} from "../../../../lib/productos";
 import { leerJSON, errorJSON } from "../../../../lib/http";
 
 // GET /api/productos/camisa-de-lino → 200 + producto | 404

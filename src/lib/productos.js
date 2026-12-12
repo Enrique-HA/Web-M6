@@ -24,6 +24,7 @@ const SEMILLA = [
   },
 ];
 
+// Almacenamos los productos en globalThis para que persistan entre peticiones
 const almacen = globalThis;
 const productos = (almacen.__productos ??= SEMILLA);
 
@@ -64,8 +65,8 @@ export function generarSlug(texto) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "") // quita tildes
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^a-z0-9]+/g, "-") // reemplaza grupos de caracteres no alfanuméricos por guion
+    .replace(/^-+|-+$/g, "");// quita guiones al principio y al final
 }
 
 export function validarProducto(body) {
@@ -79,13 +80,13 @@ export function validarProducto(body) {
   if (!nombre) errores.push("nombre es obligatorio");
 
   const categoria =
-  typeof body.categoria === "string" ? body.categoria.trim().toLowerCase() : "";
-  if (!categoria) {
-    errores.push("categoria es obligatoria");
-  } else if (!CATEGORIAS_PRODUCTO.some((c) => c.valor === categoria)) {
-  const permitidas = CATEGORIAS_PRODUCTO.map((c) => c.valor).join(", ");
-  errores.push(`categoria no válida (permitidas: ${permitidas})`);
-  }
+    typeof body.categoria === "string" ? body.categoria.trim().toLowerCase() : "";
+    if (!categoria) {
+      errores.push("categoria es obligatoria");
+    } else if (!CATEGORIAS_PRODUCTO.some((c) => c.valor === categoria)) {
+    const permitidas = CATEGORIAS_PRODUCTO.map((c) => c.valor).join(", ");
+    errores.push(`categoria no válida (permitidas: ${permitidas})`);
+    }
 
   const descripcion =
     typeof body.descripcion === "string" ? body.descripcion.trim() : "";
