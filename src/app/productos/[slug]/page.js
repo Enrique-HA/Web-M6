@@ -1,16 +1,18 @@
 import { notFound } from "next/navigation";
 import BotonCarrito from "../../../components/BotonCarrito";
 import { obtenerProducto } from "../../../lib/api";
-
+import { formatoPrecio } from "../../../lib/formato";
 
 export default async function ProductoPage({ params }) {
   const { slug } = await params;
 
+  // null → la API respondió 404; cualquier otro fallo lanza error (→ productos/error.js)
   const producto = await obtenerProducto(slug);
 
   if (!producto) {
     notFound();
   }
+
   return (
     <main className="product-detail">
       <p className="products-label">
@@ -24,7 +26,7 @@ export default async function ProductoPage({ params }) {
       </p>
 
       <p className="product-detail-price">
-        {producto.precio.toFixed(2)} €
+        {formatoPrecio(producto.precio)}
       </p>
 
       <BotonCarrito producto={producto} />

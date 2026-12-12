@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { obtenerProductos } from "../../lib/api";
-
+import { formatoPrecio } from "../../lib/formato";
 
 export default async function ProductosPage() {
+  // Si la API falla, obtenerProductos lanza un error y lo recoge productos/error.js
   const productos = await obtenerProductos();
 
   return (
@@ -13,8 +14,9 @@ export default async function ProductosPage() {
         <p>Descubre nuestras prendas esenciales.</p>
       </div>
 
+      {/* Un catálogo vacío no es un 404: es un estado válido (ahora se puede vaciar con DELETE) */}
       {productos.length === 0 ? (
-        <p>Todavía no hay productos disponibles.</p>
+        <p className="products-empty">Todavía no hay productos disponibles.</p>
       ) : (
         <div className="products-grid">
           {productos.map((producto) => (
@@ -25,7 +27,7 @@ export default async function ProductosPage() {
             >
               <p className="product-category">{producto.categoria}</p>
               <h2>{producto.nombre}</h2>
-              <p>{producto.precio}</p>
+              <p>{formatoPrecio(producto.precio)}</p>
             </Link>
           ))}
         </div>

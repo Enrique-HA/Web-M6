@@ -12,7 +12,7 @@ export default function Cabecera() {
         <div className="navigation-links">
           <Link href="/">Inicio</Link>
           <Link href="/productos">Tienda</Link>
-          <Link href="/coleccion">Colección</Link>
+          <Link href="/admin">Gestión</Link>
         </div>
 
         <Link href="/carrito" className="cart-link">
