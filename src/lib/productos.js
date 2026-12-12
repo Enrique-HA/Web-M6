@@ -1,10 +1,3 @@
-// Almacén en memoria + validación del catálogo.
-//
-// Se guarda en globalThis (no en un const del módulo) porque Next.js empaqueta
-// por separado cada Route Handler y cada página: con un array de módulo,
-// lo que crea POST /api/productos no lo vería GET /api/productos/[slug].
-// Es persistencia efímera: se pierde al reiniciar (en producción iría una BD).
-
 const SEMILLA = [
   {
     slug: "camisa-de-lino",
@@ -31,8 +24,6 @@ const SEMILLA = [
 
 const almacen = globalThis;
 const productos = (almacen.__productos ??= SEMILLA);
-
-// ---------- Acceso a datos (siempre se muta el mismo array) ----------
 
 export function listarProductos(categoria) {
   if (!categoria) return [...productos];
@@ -65,7 +56,6 @@ export function eliminarProducto(slug) {
   return true;
 }
 
-// ---------- Validación ----------
 
 export function generarSlug(texto) {
   return texto
@@ -76,7 +66,6 @@ export function generarSlug(texto) {
     .replace(/^-+|-+$/g, "");
 }
 
-// Devuelve { datos, errores }. Si errores.length > 0, los datos no son válidos.
 export function validarProducto(body) {
   if (typeof body !== "object" || body === null || Array.isArray(body)) {
     return { datos: null, errores: ["El cuerpo debe ser un objeto JSON"] };
@@ -117,7 +106,7 @@ export function validarProducto(body) {
       slug,
       nombre,
       precio: Math.round(body.precio * 100) / 100,
-      categoria: categoria.toUpperCase(), // el catálogo usa mayúsculas
+      categoria: categoria.toUpperCase(),
       descripcion,
     },
     errores: [],
