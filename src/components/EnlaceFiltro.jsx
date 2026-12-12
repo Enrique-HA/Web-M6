@@ -16,7 +16,7 @@ export default function EnlaceFiltro({ categoria, children }) {
   return (
     <Link
       href={hrefFiltro(categoria)}
-      className="sidebar-link"
+      className="text-sm text-suave transition-colors hover:text-tinta aria-[current=true]:font-semibold aria-[current=true]:text-tinta"
       aria-current={activo ? "true" : undefined}
     >
       {children}

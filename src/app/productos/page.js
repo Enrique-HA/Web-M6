@@ -19,31 +19,31 @@ export default async function ProductosPage({ searchParams }) {
 
   return (
     <main>
-      <div className="products-heading">
-        <p className="products-label">ATELIER · COLECCIÓN</p>
-        <h1>{titulo}</h1>
-        <p>Descubre nuestras prendas esenciales.</p>
+      <div>
+        <p className="text-micro tracking-etiqueta text-tenue">ATELIER · COLECCIÓN</p>
+        <h1 className="my-5 text-4xl md:text-5xl">{titulo}</h1>
+        <p className="text-sm text-suave">Descubre nuestras prendas esenciales.</p>
       </div>
 
       {/* Una lista vacía no es un 404: es un estado válido (categoría sin productos, catálogo vaciado...) */}
       {productos.length === 0 ? (
-        <p className="products-empty">
+        <p className="mt-16 border-t border-linea px-5 py-16 text-center text-sm text-tenue">
           {categoria
             ? "Todavía no hay productos en esta categoría. "
             : "Todavía no hay productos disponibles. "}
-          {categoria && <Link href="/productos">Ver todo</Link>}
+          {categoria && <Link href="/productos" className="text-tinta underline underline-offset-4 transition-colors hover:text-tenue">Ver todo</Link>}
         </p>
       ) : (
-        <div className="products-grid">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
           {productos.map((producto) => (
             <Link
               href={`/productos/${producto.slug}`}
-              className="product-card"
+              className="block min-h-56 bg-arena p-8 text-tinta transition-colors hover:bg-arena-oscura"
               key={producto.slug}
             >
-              <p className="product-category">{producto.categoria}</p>
-              <h2>{producto.nombre}</h2>
-              <p>{formatoPrecio(producto.precio)}</p>
+              <p className="text-micro tracking-boton text-tenue">{producto.categoria}</p>
+              <h2 className="my-4 text-2xl">{producto.nombre}</h2>
+              <p className="text-sm text-suave">{formatoPrecio(producto.precio)}</p>
             </Link>
           ))}
         </div>

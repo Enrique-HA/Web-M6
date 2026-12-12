@@ -32,11 +32,11 @@ export default function BotonEliminar({ slug, nombre }) {
         type="button"
         onClick={eliminar}
         disabled={eliminando}
-        className="admin-delete-button"
+        className="border border-arcilla-borde px-3 py-1.5 text-micro text-arcilla transition-colors hover:border-arcilla hover:bg-arcilla hover:text-crema disabled:opacity-50"
       >
         {eliminando ? "Eliminando…" : "Eliminar"}
       </button>
-      {error && <span role="alert">{error}</span>}
+      {error && <span role="alert" className="ml-2 text-xs text-arcilla-oscuro">{error}</span>}
     </>
   );
 }

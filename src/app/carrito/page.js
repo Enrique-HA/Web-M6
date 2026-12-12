@@ -35,18 +35,18 @@ export default function CarritoPage() {
   // Si el carrito está vacío
   if (cart.length === 0) {
     return (
-      <main className="cart-page">
-        <section className="cart-empty">
-          <p className="products-label">ATELIER · TU COMPRA</p>
+      <main className="mx-auto min-h-[75vh] max-w-pagina px-5 py-12 md:px-10 md:py-20">
+        <section className="flex min-h-[55vh] flex-col items-center justify-center text-center">
+          <p className="text-micro tracking-etiqueta text-tenue">ATELIER · TU COMPRA</p>
 
-          <h1>Tu bolsa está vacía</h1>
+          <h1 className="my-5 text-4xl">Tu bolsa está vacía</h1>
 
-          <p>
+          <p className="max-w-md text-sm leading-7 text-suave">
             Parece que todavía no has añadido ninguna prenda.
             Descubre nuestra colección y encuentra tus esenciales.
           </p>
 
-          <Link href="/productos" className="cart-empty-button">
+          <Link href="/productos" className="mt-6 border border-tinta px-7 py-4 text-micro tracking-boton text-tinta transition-colors hover:bg-tinta hover:text-crema">
             DESCUBRIR PRODUCTOS
           </Link>
         </section>
@@ -55,60 +55,62 @@ export default function CarritoPage() {
   }
 
   return (
-    <main className="cart-page">
+    <main className="mx-auto min-h-[75vh] max-w-pagina px-5 py-12 md:px-10 md:py-20">
 
 
-      <div className="cart-heading">
-        <p className="products-label">ATELIER · TU COMPRA</p>
+      <div className="mb-12 border-b border-linea pb-8">
+        <p className="text-micro tracking-etiqueta text-tenue">ATELIER · TU COMPRA</p>
 
-        <h1>Tu bolsa</h1>
+        <h1 className="my-5 text-4xl md:text-5xl">Tu bolsa</h1>
 
-        <p>
+        <p className="text-sm text-suave">
           Tienes {cart.reduce((total, producto) => total + producto.cantidad, 0)}
           {" "}prendas en tu bolsa.
         </p>
       </div>
 
-      <div className="cart-content">
+      <div className="grid items-start gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
 
-        <section className="cart-items">
+        <section className="flex flex-col">
 
           {cart.map((producto) => (
 
-            <article className="cart-item" key={producto.slug}>
+            <article className="grid grid-cols-[90px_1fr] items-center gap-4 border-b border-linea py-6 first:pt-0 md:grid-cols-[130px_1fr_auto] md:gap-6" key={producto.slug}>
 
-              <div className="cart-item-image">
+              <div className="flex h-30 items-center justify-center bg-arena text-micro tracking-widest text-tenue md:h-39">
                 ATELIER
               </div>
 
-              <div className="cart-item-info">
+              <div>
 
-                <p className="cart-item-category">
+                <p className="mb-3 text-micro tracking-boton text-tenue">
                   {producto.categoria}
                 </p>
 
-                <h2>{producto.nombre}</h2>
+                <h2 className="mb-3 text-xl">{producto.nombre}</h2>
 
-                <p className="cart-item-price">
+                <p className="text-sm text-suave">
                   {formatoPrecio(producto.precio)}
                 </p>
 
-                <div className="cart-item-actions">
+                <div className="mt-5 flex items-center gap-3">
 
-                  <div className="quantity-control">
+                  <div className="flex items-center border border-linea-fuerte">
 
                     <button
                       onClick={() => disminuirCantidad(producto.slug)}
                       aria-label="Disminuir cantidad"
+                      className="size-9 text-lg text-tinta transition-colors hover:bg-arena"
                     >
                       −
                     </button>
 
-                    <span>{producto.cantidad}</span>
+                    <span className="min-w-8 text-center text-sm">{producto.cantidad}</span>
 
                     <button
                       onClick={() => addToCart(producto)}
                       aria-label="Aumentar cantidad"
+                      className="size-9 text-lg text-tinta transition-colors hover:bg-arena"
                     >
                       +
                     </button>
@@ -116,7 +118,7 @@ export default function CarritoPage() {
                   </div>
 
                   <button
-                    className="cart-remove"
+                    className="text-micro text-tenue underline transition-colors hover:text-tinta"
                     onClick={() => removeFromCart(producto.slug)}
                   >
                     Eliminar
@@ -126,7 +128,7 @@ export default function CarritoPage() {
 
               </div>
 
-              <p className="cart-item-subtotal">
+              <p className="col-start-2 text-base font-medium whitespace-nowrap md:col-start-3">
                 {formatoPrecio(producto.precio * producto.cantidad)}
               </p>
 
@@ -137,32 +139,32 @@ export default function CarritoPage() {
         </section>
 
 
-        <aside className="cart-summary">
+        <aside className="bg-arena p-6 md:p-8 lg:sticky lg:top-28">
 
-          <h2>Resumen de compra</h2>
+          <h2 className="mb-8 text-lg">Resumen de compra</h2>
 
-          <div className="cart-summary-row">
+          <div className="my-5 flex justify-between text-sm text-suave">
             <span>Subtotal</span>
             <span>{formatoPrecio(total)}</span>
           </div>
 
-          <div className="cart-summary-row">
+          <div className="my-5 flex justify-between text-sm text-suave">
             <span>Envío</span>
             <span>Por calcular</span>
           </div>
 
-          <div className="cart-summary-total">
+          <div className="mt-6 flex justify-between border-t border-linea-fuerte pt-5 text-lg font-medium">
             <span>Total</span>
             <span>{formatoPrecio(total)}</span>
           </div>
 
           <button
-            className="cart-checkout-button"
+            className="mt-8 w-full border border-tinta bg-tinta px-5 py-4 text-micro tracking-boton text-crema transition-colors hover:bg-transparent hover:text-tinta"
           >
             CONTINUAR CON LA COMPRA
           </button>
 
-          <Link href="/productos" className="cart-continue">
+          <Link href="/productos" className="mt-5 block text-center text-xs text-suave transition-colors hover:text-tinta">
             Seguir comprando
           </Link>
 

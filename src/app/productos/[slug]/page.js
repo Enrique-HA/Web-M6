@@ -14,18 +14,18 @@ export default async function ProductoPage({ params }) {
   }
 
   return (
-    <main className="product-detail">
-      <p className="products-label">
+    <main className="max-w-3xl py-8 md:py-14">
+      <p className="text-micro tracking-etiqueta text-tenue">
         ATELIER · {producto.categoria}
       </p>
 
-      <h1>{producto.nombre}</h1>
+      <h1 className="my-6 text-4xl md:text-5xl">{producto.nombre}</h1>
 
-      <p className="product-detail-description">
+      <p className="leading-7 text-suave">
         {producto.descripcion}
       </p>
 
-      <p className="product-detail-price">
+      <p className="mt-9 text-xl">
         {formatoPrecio(producto.precio)}
       </p>
 

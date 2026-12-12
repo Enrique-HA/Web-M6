@@ -15,7 +15,7 @@ export default async function EditarProductoPage({ params }) {
 
   return (
     <section>
-      <h2>Editar «{producto.nombre}»</h2>
+      <h2 className="text-2xl">Editar «{producto.nombre}»</h2>
       <FormularioProducto key={producto.slug} producto={producto} />
     </section>
   );

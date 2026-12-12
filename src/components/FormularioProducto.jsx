@@ -44,14 +44,14 @@ export default function FormularioProducto({ producto }) {
   }
 
   return (
-    <form onSubmit={manejarEnvio} className="admin-form">
+    <form onSubmit={manejarEnvio} className="my-10 max-w-2xl border border-linea bg-arena p-6 md:p-10">
       {editando && (
-        <p className="admin-form-slug">
-          Identificador: <code>{producto.slug}</code> (no se puede cambiar)
+        <p className="mb-8 border-b border-linea-fuerte pb-5 text-xs text-tenue">
+          Identificador: <code className="text-tinta">{producto.slug}</code> (no se puede cambiar)
         </p>
       )}
 
-      <label>
+      <label className="mb-7 flex flex-col gap-3 text-micro font-semibold tracking-boton text-grafito uppercase">
         Nombre
         <input
           name="nombre"
@@ -61,10 +61,11 @@ export default function FormularioProducto({ producto }) {
         />
       </label>
 
-      <label>
+      <label className="mb-7 flex flex-col gap-3 text-micro font-semibold tracking-boton text-grafito uppercase">
         Categoría
         <select
           name="categoria"
+          className="cursor-pointer"
           defaultValue={producto?.categoria.toLowerCase() ?? ""}
           required
         >
@@ -79,7 +80,7 @@ export default function FormularioProducto({ producto }) {
         </select>
       </label>
 
-      <label>
+      <label className="mb-7 flex flex-col gap-3 text-micro font-semibold tracking-boton text-grafito uppercase">
         Precio (€)
         <input
           name="precio"
@@ -91,10 +92,11 @@ export default function FormularioProducto({ producto }) {
         />
       </label>
 
-      <label>
+      <label className="mb-7 flex flex-col gap-3 text-micro font-semibold tracking-boton text-grafito uppercase">
         Descripción
         <textarea
           name="descripcion"
+          className="min-h-32 resize-y leading-7"
           rows={4}
           defaultValue={producto?.descripcion}
           required
@@ -102,10 +104,10 @@ export default function FormularioProducto({ producto }) {
       </label>
 
       {error && (
-        <div role="alert" className="admin-form-error">
-          <p>{error.mensaje}</p>
+        <div role="alert" className="my-5 border border-arcilla-borde bg-arcilla-claro p-5 text-sm leading-7 text-arcilla-oscuro">
+          <p className="font-semibold">{error.mensaje}</p>
           {error.detalles.length > 0 && (
-            <ul>
+            <ul className="mt-1 list-disc pl-5">
               {error.detalles.map((detalle) => (
                 <li key={detalle}>{detalle}</li>
               ))}
@@ -114,7 +116,7 @@ export default function FormularioProducto({ producto }) {
         </div>
       )}
 
-      <button type="submit" disabled={enviando} className="admin-form-button">
+      <button type="submit" disabled={enviando} className="mt-2 w-full border border-tinta bg-tinta px-6 py-4 text-micro font-medium tracking-boton text-crema transition-colors hover:enabled:bg-transparent hover:enabled:text-tinta disabled:opacity-50">
         {enviando
           ? "Guardando…"
           : editando
