@@ -870,3 +870,375 @@ body {
   }
 }
 
+
+/* =========================================
+   PANEL DE ADMINISTRACIÓN
+========================================= */
+
+.admin-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 65px 40px;
+}
+
+.admin-heading {
+  margin-bottom: 45px;
+}
+
+.admin-label {
+  color: #827d70;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.admin-heading h1 {
+  margin: 18px 0 12px;
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.admin-heading p {
+  color: #716d63;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* BOTÓN NUEVO PRODUCTO */
+
+.admin-add-button {
+  display: inline-block;
+  margin-bottom: 35px;
+  padding: 15px 25px;
+  border: 1px solid #242421;
+  background: #242421;
+  color: #f4f1ea;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: all 0.2s ease;
+}
+
+.admin-add-button:hover {
+  background: transparent;
+  color: #242421;
+}
+
+/* TABLA */
+
+.admin-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #e5e1d8;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table thead {
+  background: #eae6dc;
+}
+
+.admin-table th {
+  padding: 20px 22px;
+  color: #827d70;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.admin-table td {
+  padding: 23px 22px;
+  border-bottom: 1px solid #e5e1d8;
+  color: #514f48;
+  font-size: 13px;
+}
+
+.admin-table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #eae6dc;
+}
+
+.admin-table td:first-child {
+  color: #242421;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.admin-table td:nth-child(3) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ACCIONES */
+
+.admin-table td:last-child {
+  white-space: nowrap;
+}
+
+.admin-table td a {
+  display: inline-block;
+  margin-right: 12px;
+  color: #716d63;
+  text-decoration: none;
+  font-size: 12px;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.admin-table td a:hover {
+  color: #242421;
+  border-bottom-color: #242421;
+}
+
+/* BOTÓN ELIMINAR */
+
+.admin-table button {
+  padding: 7px 11px;
+  border: 1px solid #c9b9ae;
+  background: transparent;
+  color: #96786b;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-table button:hover {
+  background: #96786b;
+  color: #f4f1ea;
+  border-color: #96786b;
+}
+
+
+
+/* =========================================
+   FORMULARIOS DE ADMINISTRACIÓN
+========================================= */
+
+.admin-form {
+  max-width: 680px;
+  margin: 45px 0;
+  padding: 40px;
+  background-color: #eae6dc;
+  border: 1px solid #e5e1d8;
+}
+
+/* IDENTIFICADOR */
+
+.admin-form-slug {
+  margin: 0 0 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d8d2c5;
+  color: #827d70;
+  font-size: 12px;
+}
+
+.admin-form-slug code {
+  color: #242421;
+  font-size: 12px;
+}
+
+/* ETIQUETAS */
+
+.admin-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: #514f48;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* CAMPOS */
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #d8d2c5;
+  border-radius: 0;
+  outline: none;
+  background-color: #f4f1ea;
+  color: #242421;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  border-color: #827d70;
+}
+
+.admin-form input::placeholder,
+.admin-form textarea::placeholder {
+  color: #aaa597;
+}
+
+.admin-form textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+/* SELECT */
+
+.admin-form select {
+  cursor: pointer;
+}
+
+/* BOTÓN */
+
+.admin-form-button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 18px 25px;
+  border: 1px solid #242421;
+  border-radius: 0;
+  background-color: #242421;
+  color: #f4f1ea;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.admin-form-button:hover:not(:disabled) {
+  background-color: transparent;
+  color: #242421;
+}
+
+.admin-form-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ERRORES */
+
+.admin-form-error {
+  margin: 20px 0;
+  padding: 18px 20px;
+  border: 1px solid #c9a99b;
+  background-color: #eee1d9;
+  color: #805d50;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-form-error p {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.admin-form-error ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+
+
+/* =========================================
+   ENCABEZADOS ADMIN
+========================================= */
+
+.admin-page-heading {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 65px 40px 0;
+}
+
+.admin-page-heading span {
+  color: #827d70;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.admin-page-heading h1 {
+  margin: 20px 0 15px;
+  color: #242421;
+  font-size: 44px;
+  font-weight: 300;
+  letter-spacing: -1.5px;
+}
+
+.admin-page-heading p {
+  max-width: 480px;
+  color: #716d63;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ENLACE VOLVER */
+
+.admin-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #827d70;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.admin-back-link:hover {
+  color: #242421;
+}
+
+/* =========================================
+   RESPONSIVE ADMINISTRACIÓN
+========================================= */
+
+@media (max-width: 700px) {
+  .admin-container {
+    padding: 40px 20px;
+  }
+
+  .admin-heading h1 {
+    font-size: 34px;
+  }
+
+  .admin-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .admin-table {
+    min-width: 650px;
+  }
+
+  .admin-table th,
+  .admin-table td {
+    padding: 16px 14px;
+  }
+
+  .admin-form {
+    padding: 25px 20px;
+    margin-top: 30px;
+  }
+
+  .admin-page-heading {
+    padding: 40px 20px 0;
+  }
+
+  .admin-page-heading h1 {
+    font-size: 35px;
+  }
+}

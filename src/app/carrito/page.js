@@ -158,7 +158,6 @@ export default function CarritoPage() {
 
           <button
             className="cart-checkout-button"
-            onClick={() => alert("¡Próximamente podrás finalizar tu compra!")}
           >
             CONTINUAR CON LA COMPRA
           </button>
