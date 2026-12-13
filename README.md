@@ -1,4 +1,4 @@
-# Busca-Serie
+# Tienda
 
 M6 · Boss Final: Next.js — Web Development I.
 
