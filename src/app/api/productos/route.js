@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import {listarProductos,buscarProducto,crearProducto,validarProducto} from "../../../lib/productos";
-import { leerJSON, errorJSON } from "../../../lib/http";
+import { leerJSON, errorJSON } from "../../../lib/categorias";
 
 // GET /api/productos            → 200 + lista
 // GET /api/productos?categoria=camisas → 200 + lista filtrada

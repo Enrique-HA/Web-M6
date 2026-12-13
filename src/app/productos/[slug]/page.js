@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import BotonCarrito from "../../../components/BotonCarrito";
-import { obtenerProducto } from "../../../lib/api";
-import { formatoPrecio } from "../../../lib/formato";
+import { obtenerProducto } from "../../../lib/apiCliente";
+import { formatoPrecio } from "../../../lib/categorias";
 
 export default async function ProductoPage({ params }) {
   const { slug } = await params;

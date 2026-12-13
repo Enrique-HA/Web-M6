@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { obtenerProductos } from "../../lib/api";
-import { formatoPrecio } from "../../lib/formato";
+import { obtenerProductos } from "../../lib/apiCliente";
+import { formatoPrecio } from "../../lib/categorias";
 import { CATEGORIAS } from "../../lib/categorias";
 
 // searchParams es una Promise (Next.js 15+): /productos?categoria=camisas

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { obtenerProducto } from "../../../../lib/api";
+import { obtenerProducto } from "../../../../lib/apiCliente";
 import FormularioProducto from "../../../../components/FormularioProducto";
 
 // Ruta dinámica: /admin/editar/camisa-de-lino
