@@ -27,7 +27,6 @@ export default function CarritoPage() {
     0
   );
 
-  // Formatear precios
   function formatoPrecio(precio) {
     return precio.toFixed(2).replace(".", ",") + " €";
   }

@@ -5,7 +5,6 @@ export const metadata = {
   robots: { index: false, follow: false }, // zona de gestión: fuera de los buscadores
 };
 
-// Layout anidado: envuelve /admin, /admin/nuevo y /admin/editar/[slug]
 export default function AdminLayout({ children }) {
   return (
     <div className="mx-auto max-w-pagina px-5 py-10 md:px-10 md:py-16">

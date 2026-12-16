@@ -11,7 +11,7 @@ export default function FormularioProducto({ producto }) {
   const editando = Boolean(producto);
 
   const [enviando, setEnviando] = useState(false);
-  const [error, setError] = useState(null); // { mensaje, detalles }
+  const [error, setError] = useState(null);
 
   async function manejarEnvio(evento) {
     evento.preventDefault();
@@ -31,14 +31,11 @@ export default function FormularioProducto({ producto }) {
       : await crearProducto(datos);
 
     if (!resultado.ok) {
-      // 400 → detalles de validación · 409 → slug duplicado · 404 → ya no existe
       setError({ mensaje: resultado.error, detalles: resultado.detalles });
       setEnviando(false);
       return;
     }
 
-    // Éxito: volvemos al listado y pedimos datos frescos al servidor.
-    // (enviando se queda en true: el botón sigue desactivado hasta que cambie la página)
     router.push("/admin");
     router.refresh();
   }

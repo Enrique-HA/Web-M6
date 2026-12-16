@@ -4,7 +4,7 @@ import { leerJSON, errorJSON } from "../../../../lib/categorias";
 
 // GET /api/productos/camisa-de-lino → 200 + producto | 404
 export async function GET(request, { params }) {
-  const { slug } = await params; // params es asíncrono desde Next.js 15
+  const { slug } = await params;
 
   const producto = buscarProducto(slug);
 

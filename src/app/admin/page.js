@@ -4,7 +4,7 @@ import { formatoPrecio } from "../../lib/categorias";
 import BotonEliminar from "../../components/BotonEliminar";
 
 export default async function AdminPage() {
-  // Server Component: si la API falla, lo recoge admin/error.js
+
   const productos = await obtenerProductos();
 
   if (productos.length === 0) {

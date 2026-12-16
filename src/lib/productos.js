@@ -47,7 +47,7 @@ export function crearProducto(datos) {
 export function actualizarProducto(slug, datos) {
   const indice = productos.findIndex((p) => p.slug === slug);
   if (indice === -1) return null;
-  // El slug identifica el recurso en la URL: no cambia con un PUT.
+
   productos[indice] = { ...datos, slug };
   return productos[indice];
 }

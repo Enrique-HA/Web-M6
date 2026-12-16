@@ -3,7 +3,7 @@ import Link from "next/link";
 import EnlaceFiltro from "../../components/EnlaceFiltro";
 import { CATEGORIAS, hrefFiltro } from "../../lib/categorias";
 
-// Server Component: el layout solo pinta la lista. Cada enlace es una hoja de cliente.
+
 export default function ProductosLayout({ children }) {
   return (
     <div className="flex min-h-[calc(100vh-4.5rem)] flex-col md:flex-row">

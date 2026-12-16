@@ -3,15 +3,12 @@ import { obtenerProductos } from "../../lib/apiCliente";
 import { formatoPrecio } from "../../lib/categorias";
 import { CATEGORIAS } from "../../lib/categorias";
 
-// searchParams es una Promise (Next.js 15+): /productos?categoria=camisas
 export default async function ProductosPage({ searchParams }) {
   const { categoria: parametro } = await searchParams;
 
-  // ?categoria=a&categoria=b llega como array; ?categoria= llega vacío
   const categoria =
     (Array.isArray(parametro) ? parametro[0] : parametro)?.toLowerCase() || null;
 
-  // Si la API falla, obtenerProductos lanza un error y lo recoge productos/error.js
   const productos = await obtenerProductos(categoria);
 
   const filtro = CATEGORIAS.find((c) => c.valor === categoria);
@@ -25,7 +22,7 @@ export default async function ProductosPage({ searchParams }) {
         <p className="text-sm text-suave">Descubre nuestras prendas esenciales.</p>
       </div>
 
-      {/* Una lista vacía no es un 404: es un estado válido (categoría sin productos, catálogo vaciado...) */}
+     
       {productos.length === 0 ? (
         <p className="mt-16 border-t border-linea px-5 py-16 text-center text-sm text-tenue">
           {categoria

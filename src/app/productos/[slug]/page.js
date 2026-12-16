@@ -6,7 +6,7 @@ import { formatoPrecio } from "../../../lib/categorias";
 export default async function ProductoPage({ params }) {
   const { slug } = await params;
 
-  // null → la API respondió 404; cualquier otro fallo lanza error (→ productos/error.js)
+  
   const producto = await obtenerProducto(slug);
 
   if (!producto) {

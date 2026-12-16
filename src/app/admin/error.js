@@ -1,4 +1,4 @@
-"use client"; // error.js siempre es un Client Component
+"use client";
 
 export default function Error({ error, reset }) {
   return (

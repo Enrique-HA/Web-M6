@@ -16,7 +16,6 @@ export default function BotonEliminar({ slug, nombre }) {
 
     const resultado = await eliminarProducto(slug);
 
-    // 404 = ya no existía (por ejemplo, borrado desde otra pestaña): objetivo cumplido
     if (resultado.ok || resultado.status === 404) {
       router.refresh();
       return;

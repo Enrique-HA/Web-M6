@@ -2,7 +2,6 @@ async function peticion(url, opciones) {
   try {
     const respuesta = await fetch(url, opciones);
 
-    // 204 No Content (DELETE) no trae cuerpo; si el cuerpo no es JSON, tratamos como null
     const cuerpo = respuesta.status === 204 ? null : await respuesta.json().catch(() => null);
 
     if (respuesta.ok) {
@@ -48,12 +47,10 @@ export function eliminarProducto(slug) {
 
 const BASE = process.env.URL_BASE ?? "http://localhost:3000";
 
-// cache: "no-store": el catálogo cambia con POST/PUT/DELETE, así que la página debe renderizarse por petición (SSR)
-
 export async function obtenerProductos(categoria) {
   const consulta = categoria
-    ? `?${new URLSearchParams({categoria})}` // codifica el valor de forma segura
-    : ""; //Todos
+    ? `?${new URLSearchParams({categoria})}` 
+    : "";
 
   const respuesta = await fetch(`${BASE}/api/productos${consulta}`, {cache: "no-store",});
 
