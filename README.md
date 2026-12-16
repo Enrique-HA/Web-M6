@@ -10,6 +10,8 @@ Para este trabajo, he empleado chatGPT para varios apartados. En primer lugar, y
 
 Finalmente, me ayudó con el diseño Tailwind de la aplicación. Le delegué gran parte del desarrollo de estilos a partir de ciertas indicaciones de preferencia. Hay una serie de textos a lo largo de la pagina que no aportan nada a la lógica del proyecto; buena parte de ellos también son generados por chatGPT.
 
+Como añadido, he implementado pruebas de Vitest. Algunas las he hecho yo, pero como es una tarea simple pero tediosa, le he encargado a chatGPT que las haga,siguiendo mis indicaciones.
+
 ## Autopsia1.
 2. Para la lista de productos, inicialmente tenía pensado dejarlo en una array y trabajr con él desde los módulos necesarios. Al pedirle que revisara esto, chatGPT me dijo que era mejor usar globalThis, para prevenir que los datos cambien en cada redespliegue
 3. A la hora de diseñar el formulario para editar o agregar un producto, tenía en mente diseñar uno para cada caso. ChatGPT me corrigió y sugirió que sería mejor unirlo en uno. Depende del parámetro que se le pasase, sería de un tipo u otro (sin parámetro es para crear, con un parámetro es editar ese producto)
